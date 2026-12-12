@@ -931,7 +931,6 @@ body[data-tema="smeraldo"] nav .gruppo { text-transform: uppercase; letter-spaci
       <div class="classi">
         <a class="classe-box" href="#1info">
           <span class="riga"><span class="nome">Prima · 1INFO</span><span class="vai">Entra →</span></span>
-          <span class="argomenti">Rapporti e proporzioni · Percentuali</span>
         </a>
       </div>
     </section>
@@ -940,15 +939,12 @@ body[data-tema="smeraldo"] nav .gruppo { text-transform: uppercase; letter-spaci
       <div class="classi">
         <a class="classe-box" href="#1acc">
           <span class="riga"><span class="nome">Prima · 1ACC</span><span class="vai">Entra →</span></span>
-          <span class="argomenti">Il piano cartesiano</span>
         </a>
         <a class="classe-box" href="#2acc">
           <span class="riga"><span class="nome">Seconda · 2ACC</span><span class="vai">Entra →</span></span>
-          <span class="argomenti">Percentuali</span>
         </a>
         <a class="classe-box" href="#3acc">
           <span class="riga"><span class="nome">Terza · 3ACC</span><span class="vai">Entra →</span></span>
-          <span class="argomenti">Problemi di scelta · Sistemi lineari</span>
         </a>
       </div>
     </section>
@@ -957,15 +953,12 @@ body[data-tema="smeraldo"] nav .gruppo { text-transform: uppercase; letter-spaci
       <div class="classi">
         <a class="classe-box" href="#1est">
           <span class="riga"><span class="nome">Prima · 1EST</span><span class="vai">Entra →</span></span>
-          <span class="argomenti">Compravendita</span>
         </a>
         <a class="classe-box" href="#2est">
           <span class="riga"><span class="nome">Seconda · 2EST</span><span class="vai">Entra →</span></span>
-          <span class="argomenti">Percentuali e fatture</span>
         </a>
         <a class="classe-box" href="#3est">
           <span class="riga"><span class="nome">Terza · 3EST</span><span class="vai">Entra →</span></span>
-          <span class="argomenti">Sistemi lineari</span>
         </a>
       </div>
     </section>
@@ -974,7 +967,6 @@ body[data-tema="smeraldo"] nav .gruppo { text-transform: uppercase; letter-spaci
       <div class="classi">
         <a class="classe-box" href="#info-1est">
           <span class="riga"><span class="nome">Prima · 1EST</span><span class="vai">Entra →</span></span>
-          <span class="argomenti">Google Documenti</span>
         </a>
         <div class="classe-box vuota">
           <span class="nome">Terza · 3EST</span>
@@ -1123,6 +1115,13 @@ body[data-tema="smeraldo"] nav .gruppo { text-transform: uppercase; letter-spaci
       </a>
       <a class="materiale" href="#esercitazione-parte-percentuale">
         <span><span class="tit">Esercitazione 2: trovare la parte e la percentuale</span><br><span class="desc">6 problemi, con il controllo delle risposte e le soluzioni</span></span>
+        <span class="vai">Apri →</span>
+      </a>
+    </div>
+    <h3>Percentuali e fatture</h3>
+    <div class="schede">
+      <a class="materiale" href="#fatture-acc-slide">
+        <span><span class="tit">Slide: percentuali e fatture</span><br><span class="desc">52 slide, da sfogliare con le frecce: IVA, fatture da controllare, sconti sulla merce e tempi di pagamento, con i «Prova tu» e le soluzioni</span></span>
         <span class="vai">Apri →</span>
       </a>
     </div>
@@ -3315,7 +3314,8 @@ const MAZZI = {
   "#gdoc-esempi-5": { titolo: "Esempi di risultato · Esercitazione 5", cartella: "slide/gdoc-esempi-5", n: 9, torna: ["#info-1est", "1EST"] },
   "#sistemi-slide": { titolo: "Slide · I sistemi lineari", cartella: "slide/sistemi-est", n: 86, torna: ["#3est", "3EST"] },
   "#sistemi-acc-slide": { titolo: "Slide · I sistemi lineari", cartella: "slide/sistemi-acc", n: 86, torna: ["#3acc", "3ACC"] },
-  "#frazioni-acc-slide": { titolo: "Slide · Le frazioni", cartella: "slide/frazioni-acc", n: 34, torna: ["#1acc", "1ACC"] }
+  "#frazioni-acc-slide": { titolo: "Slide · Le frazioni", cartella: "slide/frazioni-acc", n: 34, torna: ["#1acc", "1ACC"] },
+  "#fatture-acc-slide": { titolo: "Slide · Percentuali e fatture", cartella: "slide/fatture-acc", n: 52, torna: ["#2acc", "2ACC"] }
 };
 let mazzo = null, pagina = 1;
 const imgSlide = document.getElementById("slide-img");
@@ -5734,6 +5734,7 @@ const VISTE = {
   "#sistemi-slide": ["vista-slide", "Slide i sistemi lineari - 3EST"],
   "#sistemi-acc-slide": ["vista-slide", "Slide i sistemi lineari - 3ACC"],
   "#frazioni-acc-slide": ["vista-slide", "Slide le frazioni - 1ACC"],
+  "#fatture-acc-slide": ["vista-slide", "Slide percentuali e fatture - 2ACC"],
   "#piano-cartesiano": ["vista-piano", "Piano cartesiano personalizzabile"],
   "#foglio": ["vista-foglio", "Foglio per i calcoli"],
   "#retta-numeri": ["vista-retta", "Retta dei numeri"],
@@ -5766,6 +5767,7 @@ const TEMI = {
   "#sistemi-slide": "zaffiro",
   "#sistemi-acc-slide": "prugna",
   "#frazioni-acc-slide": "zaffiro",
+  "#fatture-acc-slide": "terracotta",
   "#esercizi-piano-cartesiano": "prugna",
   "#esercitazione-per-cento": "ardesia",
   "#esercitazione-parte-percentuale": "viola",
