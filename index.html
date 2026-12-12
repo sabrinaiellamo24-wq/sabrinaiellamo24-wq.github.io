@@ -1094,6 +1094,13 @@ body[data-tema="smeraldo"] nav .gruppo { text-transform: uppercase; letter-spaci
     <a class="torna" href="#">← Tutte le classi</a>
     <h1 style="margin-top:0.6em">Matematica per acconciatori · Prima (1ACC)</h1>
     <p class="sotto">I materiali della classe, divisi per argomento.</p>
+    <h3>Le frazioni</h3>
+    <div class="schede">
+      <a class="materiale" href="#frazioni-acc-slide">
+        <span><span class="tit">Slide: le frazioni</span><br><span class="desc">34 slide, da sfogliare con le frecce: una giornata in salone, dalle prime frazioni alle quattro operazioni e ai problemi, con i «Prova tu» del libro e le soluzioni</span></span>
+        <span class="vai">Apri →</span>
+      </a>
+    </div>
     <h3>Il piano cartesiano</h3>
     <div class="schede">
       <a class="materiale" href="#esercizi-piano-cartesiano">
@@ -3307,7 +3314,8 @@ const MAZZI = {
   "#gdoc-esercitazione-5": { titolo: "Esercitazione 5 · Dall'idea al documento finito", cartella: "slide/gdoc-esercitazione-5", n: 7, torna: ["#info-1est", "1EST"] },
   "#gdoc-esempi-5": { titolo: "Esempi di risultato · Esercitazione 5", cartella: "slide/gdoc-esempi-5", n: 9, torna: ["#info-1est", "1EST"] },
   "#sistemi-slide": { titolo: "Slide · I sistemi lineari", cartella: "slide/sistemi-est", n: 86, torna: ["#3est", "3EST"] },
-  "#sistemi-acc-slide": { titolo: "Slide · I sistemi lineari", cartella: "slide/sistemi-acc", n: 86, torna: ["#3acc", "3ACC"] }
+  "#sistemi-acc-slide": { titolo: "Slide · I sistemi lineari", cartella: "slide/sistemi-acc", n: 86, torna: ["#3acc", "3ACC"] },
+  "#frazioni-acc-slide": { titolo: "Slide · Le frazioni", cartella: "slide/frazioni-acc", n: 34, torna: ["#1acc", "1ACC"] }
 };
 let mazzo = null, pagina = 1;
 const imgSlide = document.getElementById("slide-img");
@@ -5725,6 +5733,7 @@ const VISTE = {
   "#gdoc-esempi-5": ["vista-slide", "Esempi di risultato - Esercitazione 5 - Google Documenti"],
   "#sistemi-slide": ["vista-slide", "Slide i sistemi lineari - 3EST"],
   "#sistemi-acc-slide": ["vista-slide", "Slide i sistemi lineari - 3ACC"],
+  "#frazioni-acc-slide": ["vista-slide", "Slide le frazioni - 1ACC"],
   "#piano-cartesiano": ["vista-piano", "Piano cartesiano personalizzabile"],
   "#foglio": ["vista-foglio", "Foglio per i calcoli"],
   "#retta-numeri": ["vista-retta", "Retta dei numeri"],
@@ -5756,6 +5765,7 @@ const TEMI = {
   "#gdoc-esempi-5": "oliva",
   "#sistemi-slide": "zaffiro",
   "#sistemi-acc-slide": "prugna",
+  "#frazioni-acc-slide": "zaffiro",
   "#esercizi-piano-cartesiano": "prugna",
   "#esercitazione-per-cento": "ardesia",
   "#esercitazione-parte-percentuale": "viola",
