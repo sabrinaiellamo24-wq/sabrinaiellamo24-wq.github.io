@@ -854,6 +854,37 @@ body[data-tema="smeraldo"] :is(nav button, footer button, .parti button, .scelte
 body[data-tema="smeraldo"] .scheda h2 .num { font-family: "Chakra Petch", monospace; color: #5f9a1f; }
 body[data-tema="smeraldo"] nav .gruppo { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8em; }
 
+/* ====== esercitazione 1 frazioni 1ACC (2026-12-18): tema «laguna», frazione in colonna da riempire, strisce ====== */
+body[data-tema="laguna"] {
+  --blu: #00677f; --blu-chiaro: #d5eef4; --casella-attiva: #eff9fb;
+  --carta: #fbf7f2; --foglio: #ffffff; --filo: #d9d3ca; --font-titoli: "Rubik", "Segoe UI", system-ui, sans-serif;
+  --motivo-img: repeating-linear-gradient(0deg, transparent 0 22px, #f3ebe1 22px 24px); --motivo-size: auto;
+}
+body[data-tema="laguna"] header { border-top: 6px solid #ee7f5b; border-bottom: 2px solid var(--blu); }
+body[data-tema="laguna"] .voce { border-radius: 0.9em 0.9em 0.9em 0.2em; }
+body[data-tema="laguna"] .scheda h2 .num { color: #b84a26; }
+body[data-tema="laguna"] nav .gruppo { color: #a24220; font-weight: 700; }
+.fr-cas { display: inline-flex; flex-direction: column; align-items: center; gap: 0.22em; vertical-align: middle; }
+.fr-cas .linea { align-self: stretch; height: 2.5px; border-radius: 2px; background: var(--inchiostro); }
+.fr-cas .fisso { font: 700 1.1em/1.45 var(--font-testo); }
+#vista-sim .fr-cas .casella { height: 1.65em; }
+.campo.c-ok .casella { border-color: var(--giusto); color: var(--giusto); }
+.campo.c-ko .casella { border-color: var(--sbagliato); color: var(--sbagliato); }
+#vista-sim .voce .campo .prima .fr { font-size: 1.15em; color: var(--inchiostro); }
+.voci.inriga .voce .testo { flex: 0 1 auto; }
+.voci.inriga .fr { font-size: 1.1em; }
+#vista-sim .voci.inriga .esito { min-width: 0; font-size: 1.2em; }
+.campo .prima.segno { font-size: 1.15em; font-weight: 700; color: var(--inchiostro); }
+#vista-sim .voci.larghe { grid-template-columns: repeat(auto-fill, minmax(min(100%, 20em), 1fr)); }
+.fr-fila .fr { margin: 0 0.6em; }
+.striscia { width: min(13em, 62vw); height: auto; vertical-align: middle; }
+.pdf-doc .fr-cas { gap: 3px; }
+.pdf-doc .fr-cas .linea { height: 1.5px; }
+.pdf-doc .fr-cas .casella { height: 22px; min-width: 34px; }
+.pdf-doc .fr-cas .fisso { font-size: 14px; }
+.pdf-doc .striscia { width: 170px; }
+.pdf-doc .voci.larghe { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
 .consegna .opz { display: block; padding-left: 1.05em; text-indent: -0.75em; }
 .consegna .opz::before { content: "•"; color: var(--blu); margin-right: 0.45em; }
 .consegna .cosa { display: block; margin-top: 0.35em; font-weight: 700; color: var(--blu); }
@@ -1084,6 +1115,10 @@ body[data-tema="smeraldo"] nav .gruppo { text-transform: uppercase; letter-spaci
     <div class="schede">
       <a class="materiale" href="#frazioni-acc-slide">
         <span><span class="tit">Slide: le frazioni</span><br><span class="desc">34 slide, da sfogliare con le frecce: una giornata in salone, dalle prime frazioni alle quattro operazioni e ai problemi, con i «Prova tu» del libro e le soluzioni</span></span>
+        <span class="vai">Apri →</span>
+      </a>
+      <a class="materiale" href="#esercitazione-1-frazioni-acc">
+        <span><span class="tit">Esercitazione 1: leggere, scrivere, semplificare e confrontare le frazioni</span><br><span class="desc">12 esercizi, con il controllo delle risposte e le soluzioni</span></span>
         <span class="vai">Apri →</span>
       </a>
     </div>
@@ -2725,6 +2760,102 @@ const ESERCIZI_PERC_1INFO = [
     ] }
 ];
 
+/* ---------------- esercitazione 1 frazioni acconciatura (stessi esercizi del PDF 020 della cartella «Acconciatura dal libro») ----------------
+   FZ: frazione da scrivere in due caselle, numeratore sopra e denominatore sotto.
+   come: "esatta" (proprio quei numeri), "uguale" (va bene anche una frazione equivalente), oppure una funzione (n, d) => vero/falso.
+   fisso: "a" o "b" se il numeratore o il denominatore è già scritto. */
+const FZ = (a, b, prima, come, fisso) => ({ t: "fraz", a, b, prima, come: come || "esatta", fisso });
+const STRISCIA = (n, k) => `<svg class="striscia" viewBox="0 0 244 34" width="244" height="34" role="img" aria-label="striscia divisa in ${n} parti uguali, ${k} ${k === 1 ? "colorata" : "colorate"}">` +
+  Array.from({ length: n }, (_, i) => `<rect x="${(2 + i * 240 / n).toFixed(2)}" y="2" width="${(240 / n).toFixed(2)}" height="30" fill="${i < k ? "#fbd9a0" : "#ffffff"}" stroke="#00677f" stroke-width="2"/>`).join("") + `</svg>`;
+const PIA = g => C(["propria", "impropria", "apparente"], g);
+const SEGNO = g => C(["&gt;", "&lt;", "="], g);
+const ESERCIZI_FRAZ1_ACC = [
+  { n: 1, g: 0, titolo: "Le strisce", consegna: "Per ogni striscia scrivi la frazione colorata e quella non colorata.", interi: true, colonne: true, larghe: true,
+    voci: [[5, 3], [8, 5], [6, 1], [10, 9]].map(([n, k]) => [STRISCIA(n, k), [FZ(k, n, "colorata"), FZ(n - k, n, "non colorata")],
+      `Le parti uguali sono ${n}: ${k === 1 ? "1 è colorata" : k + " sono colorate"}, ${n - k === 1 ? "1 no" : n - k + " no"}. Colorata <b>${k}/${n}</b>, non colorata <b>${n - k}/${n}</b>`]) },
+  { n: 2, g: 0, titolo: "Dalla situazione alla frazione", consegna: "Scrivi la frazione e, se si può, riducila ai minimi termini: prima la frazione, poi quella ridotta.", interi: true,
+    voci: [
+      ["Il salone ha 6 postazioni e 4 sono occupate. Che frazione delle postazioni è occupata? Che frazione è libera?", [FZ(4, 6, "occupata", "uguale"), FZ(2, 3, "="), FZ(2, 6, "libera", "uguale"), FZ(1, 3, "=")], "Occupate: 4 su 6, 4/6. Si divide per 2: <b>2/3</b>. Libere: 6 − 4 = 2 su 6, 2/6 = <b>1/3</b>"],
+      ["In agenda ci sono 20 appuntamenti e 8 sono tagli uomo. Che frazione degli appuntamenti sono tagli uomo?", [FZ(8, 20, "", "uguale"), FZ(2, 5, "=")], "8 su 20, 8/20. Si divide per 4: <b>2/5</b>"],
+      ["Un pacco contiene 50 fogli di carta stagnola e ne sono stati usati 35. Che frazione del pacco resta?", [FZ(15, 50, "", "uguale"), FZ(3, 10, "=")], "Restano 50 − 35 = 15 fogli su 50, 15/50. Si divide per 5: <b>3/10</b>"],
+      ["Oggi i clienti sono 24 e 9 di loro hanno chiesto anche il trattamento ristrutturante. Che frazione dei clienti ha chiesto il trattamento?", [FZ(9, 24, "", "uguale"), FZ(3, 8, "=")], "9 su 24, 9/24. Si divide per 3: <b>3/8</b>"],
+      ["Una piega capelli lunghi dura 45 minuti e un taglio donna 40 minuti. Che frazione di un'ora dura ciascun servizio?", [FZ(45, 60, "piega", "uguale"), FZ(3, 4, "="), FZ(40, 60, "taglio", "uguale"), FZ(2, 3, "=")], "Un'ora sono 60 minuti. Piega: 45/60, si divide per 15: <b>3/4</b>. Taglio: 40/60, si divide per 20: <b>2/3</b>"]
+    ] },
+  { n: 3, g: 0, titolo: "Le miscele", consegna: "Per ogni miscela scrivi che frazione è il primo prodotto e che frazione è il secondo.", interi: true,
+    voci: [
+      ["Decolorazione: 1 parte di polvere decolorante e 2 parti di ossidante.", [FZ(1, 3, "decolorante", "uguale"), FZ(2, 3, "ossidante", "uguale")], "Le parti in tutto sono 1 + 2 = 3. Decolorante <b>1/3</b>, ossidante <b>2/3</b>"],
+      ["Colore: 60 ml di colore e 90 ml di ossidante.", [FZ(2, 5, "colore", "uguale"), FZ(3, 5, "ossidante", "uguale")], "In tutto 60 + 90 = 150 ml. Colore 60/150 = <b>2/5</b>, ossidante 90/150 = <b>3/5</b>"],
+      ["Shampoo concentrato: 1 parte di shampoo e 4 parti di acqua.", [FZ(1, 5, "shampoo", "uguale"), FZ(4, 5, "acqua", "uguale")], "Le parti in tutto sono 1 + 4 = 5. Shampoo <b>1/5</b>, acqua <b>4/5</b>"],
+      ["Un trattamento da diluire: 1 parte di prodotto e 1 parte di acqua.", [FZ(1, 2, "prodotto", "uguale"), FZ(1, 2, "acqua", "uguale")], "Le parti in tutto sono 1 + 1 = 2. Prodotto <b>1/2</b>, acqua <b>1/2</b>"]
+    ] },
+  { n: 4, g: 0, titolo: "Proprie, improprie, apparenti", consegna: "a) Propria, impropria o apparente? &nbsp; b) Scrivi tu le tre frazioni richieste.", interi: true, colonne: true, larghe: true, inriga: true,
+    voci: [
+      [F(4, 7), [PIA(0)], "4 è più piccolo di 7: <b>propria</b>", "a"],
+      [F(9, 2), [PIA(1)], "9 è più grande di 2 e non è un suo multiplo: <b>impropria</b>", "a"],
+      [F(15, 5), [PIA(2)], "15 è multiplo di 5: 15 : 5 = 3, <b>apparente</b>", "a"],
+      [F(8, 9), [PIA(0)], "8 è più piccolo di 9: <b>propria</b>", "a"],
+      [F(11, 11), [PIA(2)], "11 : 11 = 1, un intero: <b>apparente</b>", "a"],
+      [F(13, 10), [PIA(1)], "13 è più grande di 10 e non è un suo multiplo: <b>impropria</b>", "a"],
+      [F(24, 6), [PIA(2)], "24 è multiplo di 6: 24 : 6 = 4, <b>apparente</b>", "a"],
+      [F(1, 12), [PIA(0)], "1 è più piccolo di 12: <b>propria</b>", "a"],
+      ["Una frazione propria con denominatore 7:", [FZ(3, 7, "", (n, d) => d === 7 && n > 0 && n < 7)], "Il numeratore deve essere più piccolo di 7, per esempio <b>3/7</b>", "b"],
+      ["Una frazione impropria con denominatore 3:", [FZ(5, 3, "", (n, d) => d === 3 && n > 3)], "Il numeratore deve essere più grande di 3, per esempio <b>5/3</b>", "b"],
+      ["Una frazione apparente che vale 4, con denominatore 5:", [FZ(20, 5)], "4 · 5 = 20: <b>20/5</b>", "b"]
+    ] },
+  { n: 5, g: 0, titolo: "Più di un intero", consegna: "", interi: true, perCampo: true,
+    voci: [
+      ["Per un colore su capelli molto lunghi servono 5/3 di tubo. Quanti tubi deve aprire il salone? Che frazione resta nell'ultimo tubo?", [N(2, "", "tubi da aprire"), FZ(1, 3, "resta", "uguale")], "5/3 sono un tubo intero (3/3) e altri 2/3. Si aprono <b>2 tubi</b> e nell'ultimo resta <b>1/3</b>"],
+      ["Per i lavaggi di una giornata servono 7/5 di flacone di shampoo. Quanti flaconi si aprono? Che frazione resta nell'ultimo flacone?", [N(2, "", "flaconi da aprire"), FZ(3, 5, "resta", "uguale")], "7/5 sono un flacone intero (5/5) e altri 2/5. Si aprono <b>2 flaconi</b> e nell'ultimo resta <b>3/5</b>"]
+    ] },
+  { n: 6, g: 1, titolo: "Frazioni equivalenti", consegna: "Completa.", interi: true, colonne: true, inriga: true,
+    voci: [
+      [F(3, 5) + " =", [FZ(9, 15, "", "", "b")], "15 = 5 · 3, quindi 3 · 3 = <b>9</b>"],
+      [F(7, 8) + " =", [FZ(28, 32, "", "", "b")], "32 = 8 · 4, quindi 7 · 4 = <b>28</b>"],
+      [F(2, 9) + " =", [FZ(10, 45, "", "", "a")], "10 = 2 · 5, quindi 9 · 5 = <b>45</b>"],
+      [F(18, 30) + " =", [FZ(3, 5, "", "", "b")], "5 = 30 : 6, quindi 18 : 6 = <b>3</b>"],
+      [F(5, 4) + " =", [FZ(15, 12, "", "", "b")], "12 = 4 · 3, quindi 5 · 3 = <b>15</b>"],
+      [F(36, 48) + " =", [FZ(3, 4, "", "", "a")], "3 = 36 : 12, quindi 48 : 12 = <b>4</b>"]
+    ] },
+  { n: 7, g: 1, titolo: "L'intrusa", consegna: "In ogni gruppo una frazione non è equivalente alle altre. Quale?", inriga: true,
+    voci: [
+      ["", [C([F(2, 3), F(4, 6), F(6, 9), F(8, 10)], 3)], "4/6 e 6/9 ridotte danno 2/3. 8/10 = 4/5: l'intrusa è <b>8/10</b>"],
+      ["", [C([F(3, 4), F(6, 8), F(12, 15), F(9, 12)], 2)], "6/8 e 9/12 ridotte danno 3/4. 12/15 = 4/5: l'intrusa è <b>12/15</b>"],
+      ["", [C([F(1, 5), F(4, 25), F(2, 10), F(5, 25)], 1)], "2/10 e 5/25 ridotte danno 1/5. 4/25 è già ridotta: l'intrusa è <b>4/25</b>"]
+    ] },
+  { n: 8, g: 1, titolo: "Ridurre ai minimi termini", consegna: "Riduci ogni frazione ai minimi termini.", interi: true, colonne: true, inriga: true,
+    voci: [[15, 25, 5], [18, 24, 6], [28, 35, 7], [40, 64, 8], [27, 45, 9], [56, 72, 8], [30, 75, 15], [48, 60, 12]].map(([a, b, m]) =>
+      [F(a, b) + " =", [FZ(a / m, b / m)], `M.C.D.(${a}; ${b}) = ${m}. Si divide per ${m}: <b>${a / m}/${b / m}</b>`]) },
+  { n: 9, g: 2, titolo: "Confrontare", consegna: "Metti &gt;, &lt; oppure =.", colonne: true, inriga: true,
+    voci: [
+      [F(5, 9) + " … " + F(4, 9), [SEGNO(0)], "Stesso denominatore, 5 è più di 4: <b>5/9 &gt; 4/9</b>"],
+      [F(2, 7) + " … " + F(2, 5), [SEGNO(1)], "Stesso numeratore, i settimi sono più piccoli dei quinti: <b>2/7 &lt; 2/5</b>"],
+      [F(3, 4) + " … " + F(7, 10), [SEGNO(0)], "15/20 e 14/20: <b>3/4 &gt; 7/10</b>"],
+      [F(5, 6) + " … " + F(10, 12), [SEGNO(2)], "10/12 ridotta dà 5/6: <b>5/6 = 10/12</b>"],
+      [F(4, 5) + " … " + F(7, 8), [SEGNO(1)], "32/40 e 35/40: <b>4/5 &lt; 7/8</b>"],
+      [F(3, 8) + " … " + F(1, 3), [SEGNO(0)], "9/24 e 8/24: <b>3/8 &gt; 1/3</b>"],
+      [F(9, 10) + " … " + F(11, 12), [SEGNO(1)], "54/60 e 55/60: <b>9/10 &lt; 11/12</b>"],
+      [F(6, 4) + " … " + F(3, 2), [SEGNO(2)], "6/4 ridotta dà 3/2: <b>6/4 = 3/2</b>"]
+    ] },
+  { n: 10, g: 2, titolo: "In ordine", consegna: `Scrivi le frazioni dalla più piccola alla più grande:<span class="fr-fila">${F(2, 3)}${F(5, 12)}${F(3, 4)}${F(1, 2)}${F(7, 12)}</span>`, interi: true,
+    voci: [
+      ["", [FZ(5, 12, "", "uguale"), FZ(1, 2, "&lt;", "uguale"), FZ(7, 12, "&lt;", "uguale"), FZ(2, 3, "&lt;", "uguale"), FZ(3, 4, "&lt;", "uguale")], "Tutte in dodicesimi: 2/3 = 8/12, 3/4 = 9/12, 1/2 = 6/12. In ordine: 5/12, 6/12, 7/12, 8/12, 9/12, cioè <b>5/12 &lt; 1/2 &lt; 7/12 &lt; 2/3 &lt; 3/4</b>"]
+    ] },
+  { n: 11, g: 2, titolo: "Quale è di più?", consegna: "",
+    voci: [
+      ["Due flaconi uguali di maschera: nel primo resta 2/5 del prodotto, nel secondo 3/8. Quale flacone contiene più maschera?", [C(["il primo", "il secondo"], 0)], "2/5 = 16/40 e 3/8 = 15/40: ne contiene di più <b>il primo</b>"],
+      ["Il fornitore A fa lo sconto di 1/6 sui tubi di colore, il fornitore B lo sconto di 1/8. Quale sconto è più grande?", [C(["quello di A", "quello di B"], 0)], "Stesso numeratore: i sesti sono più grandi degli ottavi, 1/6 &gt; 1/8. È più grande <b>quello di A</b>"],
+      ["Marco ha fatto la piega a 5 clienti su 8, Giada a 7 clienti su 12. Chi ha fatto la piega alla parte più grande dei suoi clienti?", [C(["Marco", "Giada"], 0)], "5/8 = 15/24 e 7/12 = 14/24: <b>Marco</b>"],
+      ["In un salone 3/4 delle prenotazioni arrivano per telefono, in un altro salone 4/5. In quale salone la parte delle prenotazioni per telefono è più grande?", [C(["nel primo", "nel secondo"], 1)], "3/4 = 15/20 e 4/5 = 16/20: <b>nel secondo</b>"]
+    ] },
+  { n: 12, g: 2, titolo: "Vero o falso?", consegna: "Scegli vero o falso e spiega perché in una riga, sul quaderno.",
+    voci: [
+      ["Una frazione con il denominatore più grande è sempre più grande.", [VF(1)], "<b>Falso.</b> Per esempio 1/4 è più piccola di 1/3: più parti si fanno, più le parti sono piccole."],
+      ["12/12 di flacone sono un flacone intero.", [VF(0)], "<b>Vero.</b> 12 : 12 = 1: si prendono tutte le parti."],
+      ["7/4 di flacone sono meno di un flacone.", [VF(1)], "<b>Falso.</b> Un flacone intero sono 4/4: 7/4 sono di più."],
+      ["10/15 e 2/3 indicano la stessa parte.", [VF(0)], "<b>Vero.</b> 10/15 diviso per 5 sopra e sotto dà 2/3."]
+    ] }
+];
+
 /* ---------------- le attività con esercizi: una per indirizzo #nome ---------------- */
 const ATTIVITA = {
   "#simulazione-proporzioni": { titolo: "Simulazione di verifica · Rapporti e proporzioni", chiave: "sim-proporzioni-1info-v1", esercizi: ESERCIZI_SIM, gruppi: ["Esercizi", "Problemi"] },
@@ -2733,6 +2864,7 @@ const ATTIVITA = {
   "#esercitazione-fatture": { titolo: "Esercitazione · Le fatture da completare", chiave: "es-fatture-est-v1", esercizi: ESERCIZI_FATT, gruppi: ["Sconti", "Pagamenti"], torna: ["#2est", "2EST"] },
   "#esercitazione-per-cento": { titolo: "Esercitazione 1 · Che cosa vuol dire per cento", chiave: "es-per-cento-acc-v1", esercizi: ESERCIZI_PERC_ACC, gruppi: ["Problemi"], torna: ["#2acc", "2ACC"] },
   "#esercitazione-parte-percentuale": { titolo: "Esercitazione 2 · Trovare la parte e la percentuale", chiave: "es-parte-percentuale-acc-v1", esercizi: ESERCIZI_PARTE_ACC, gruppi: ["Al banco colori", "Alla cassa", "In ufficio"], torna: ["#2acc", "2ACC"] },
+  "#esercitazione-1-frazioni-acc": { titolo: "Esercitazione 1 · Le frazioni", chiave: "es1-frazioni-1acc-v1", esercizi: ESERCIZI_FRAZ1_ACC, gruppi: ["Leggere e scrivere", "Semplificare", "Confrontare"], torna: ["#1acc", "1ACC"] },
   "#esercitazione-listino-ordine": { titolo: "Esercitazione · Il listino e l'ordine", chiave: "es-listino-ordine-est-v1", esercizi: ESERCIZI_LISTINO_EST, gruppi: ["Problemi"], torna: ["#1est", "1EST"] },
   "#simulazione-problemi-scelta": { titolo: "Simulazione di verifica · Problemi di scelta", chiave: "sim-problemi-scelta-3acc-v1", esercizi: ESERCIZI_SCELTA_ACC, gruppi: ["Problema 1", "Problema 2", "Problema 3"], torna: ["#3acc", "3ACC"] },
   "#esercitazione-percentuali": { titolo: "Esercitazione · Le percentuali", chiave: "es-percentuali-1info-v1", esercizi: ESERCIZI_PERC_1INFO, gruppi: ["Calcoli", "Problemi"] }
@@ -2777,6 +2909,11 @@ function giusto(e, v, c, campo) {
   const r = stato.risposte;
   if (campo.t === "num") { const g = r[id(e, v, c)], x = campo.zero && (g == null || String(g).trim() === "") ? 0 : leggi(g); return campo.tol ? Math.abs(x - campo.v) <= campo.tol : uguale(x, campo.v); }
   if (campo.t === "rapporto") return uguale(leggi(r[id(e, v, c, "a")]), campo.a) && uguale(leggi(r[id(e, v, c, "b")]), campo.b);
+  if (campo.t === "fraz") {
+    const a = campo.fisso === "a" ? campo.a : leggi(r[id(e, v, c, "a")]), b = campo.fisso === "b" ? campo.b : leggi(r[id(e, v, c, "b")]);
+    if (!Number.isInteger(a) || !Number.isInteger(b) || a < 1 || b < 1) return false;
+    return typeof campo.come === "function" ? campo.come(a, b) : campo.come === "uguale" ? a * campo.b === b * campo.a : a === campo.a && b === campo.b;
+  }
   if (campo.t === "multi") { const g = r[id(e, v, c)]; return Array.isArray(g) && g.length === campo.giuste.length && campo.giuste.every(x => g.includes(x)); }
   if (campo.t === "scelta") return campo.libera ? r[id(e, v, c)] != null : r[id(e, v, c)] === campo.giusta;
   if (campo.t === "punto") return uguale(leggi(r[id(e, v, c, "x")]), campo.x) && uguale(leggi(r[id(e, v, c, "y")]), campo.y);
@@ -2867,9 +3004,15 @@ const largo = (W, H, em, vh) => `width:min(${em}em, ${(W / H * vh).toFixed(1)}vh
 
 function campoHTML(e, v, c, campo) {
   const r = stato.risposte;
+  /* con più risposte nella stessa voce si colora ogni risposta, non solo la voce */
+  const cc = (campo.t === "fraz" || ESERCIZI[e].perCampo) && ctrlV(e, v) ? (giusto(e, v, c, campo) ? " c-ok" : " c-ko") : "";
+  if (campo.t === "fraz") {
+    const parte = (q, nome) => campo.fisso === q ? `<span class="fisso">${campo[q]}</span>` : casella(id(e, v, c, q), true, nome);
+    return `<span class="campo${cc}">${campo.prima ? `<span class="prima${/^(=|&lt;)$/.test(campo.prima) ? " segno" : ""}">${campo.prima}</span>` : ""}<span class="fr-cas">${parte("a", "numeratore")}<span class="linea"></span>${parte("b", "denominatore")}</span></span>`;
+  }
   if (campo.t === "num") {
     const k = id(e, v, c);
-    return `<span class="campo">${campo.prima ? `<span class="prima">${campo.prima}</span>` : ""}${casella(k, false, "risposta")}${campo.unita ? `<span class="unita">${campo.unita}</span>` : ""}</span>`;
+    return `<span class="campo${cc}">${campo.prima ? `<span class="prima">${campo.prima}</span>` : ""}${casella(k, false, "risposta")}${campo.unita ? `<span class="unita">${campo.unita}</span>` : ""}</span>`;
   }
   if (campo.t === "rapporto") {
     return `<span class="campo">${casella(id(e, v, c, "a"), true, "primo termine")}<b>:</b>${casella(id(e, v, c, "b"), true, "secondo termine")}</span>`;
@@ -2957,7 +3100,7 @@ function htmlScheda(e, s, n, parti, p, neutro) {
   if (!es.interi && es.voci.some(vo => vo[1].some(c => c.t === "num" || c.t === "rapporto" || c.t === "tabella"))) h += `<p class="nota">Per i decimali usa la virgola.${es.frazioni ? " Le frazioni si scrivono con la barra, per esempio 5/8." : ""}</p>`;
   if (es.negativi) h += `<p class="nota">I numeri negativi si scrivono con il meno davanti.</p>`;
   if (es.aiuto) h += `<p class="nota aiuto">${es.aiuto}</p>`;
-  h += `<div class="voci${es.colonne ? " colonne" : ""}">`;
+  h += `<div class="voci${es.colonne ? " colonne" : ""}${es.larghe ? " larghe" : ""}${es.inriga ? " inriga" : ""}">`;
   for (let v = s; v < s + n; v++) {
     const [testo, campi, sol, l] = es.voci[v];
     const controllato = ctrlV(e, v);
@@ -2965,7 +3108,8 @@ function htmlScheda(e, s, n, parti, p, neutro) {
     const lettera = l !== undefined ? (l ? `<span class="lettera">${l})</span>` : "") : (es.voci.length > 1 && !es.problema ? `<span class="lettera">${String.fromCharCode(97 + v)})</span>` : "");
     h += `<div class="voce${cls}${campi.some(c => c.t === "piano" || c.t === "rette") ? " con-piano" : ""}${campi.some(c => c.t === "tabella" || c.t === "multi") ? " con-tabella" : ""}">` + (lettera || testo ? `<span class="testo">${lettera}${testo}</span>` : "");
     h += campi.map((campo, c) => campoHTML(e, v, c, campo)).join("");
-    h += controllato ? `<span class="esito">${voceGiusta(e, v) ? "✓ giusto" : "✗ da rivedere"}</span>` : `<span class="esito" style="visibility:hidden" aria-hidden="true">✗ da rivedere</span>`;
+    if (es.inriga) h += `<span class="esito"${controllato ? ` role="img" aria-label="${voceGiusta(e, v) ? "giusto" : "da rivedere"}"` : ` style="visibility:hidden" aria-hidden="true"`}>${controllato && voceGiusta(e, v) ? "✓" : "✗"}</span>`;   /* voci corte: basta il segno */
+    else h += controllato ? `<span class="esito">${voceGiusta(e, v) ? "✓ giusto" : "✗ da rivedere"}</span>` : `<span class="esito" style="visibility:hidden" aria-hidden="true">✗ da rivedere</span>`;
     if (mostra && !solLato) h += `<div class="soluzione">${sol}</div>`;
     h += `</div>`;
   }
@@ -3127,6 +3271,11 @@ main.addEventListener("keydown", ev => {
 /* ---------------- tastierino ---------------- */
 function scrivi(t) {
   const el = attivaK && document.getElementById(attivaK); if (!el) return;
+  if (t === "/" && el.closest(".fr-cas")) {   /* la frazione ha già la sua linea: la barra porta al denominatore */
+    const sotto = Array.from(el.closest(".fr-cas").querySelectorAll(".casella")).pop();
+    if (sotto !== el) { attivaK = sotto.id; segnaAttiva(); }
+    return;
+  }
   let val = stato.risposte[attivaK] == null ? "" : String(stato.risposte[attivaK]);
   if (t === "canc") val = val.slice(0, -1);
   else if (t === "−") val = /^[-−]/.test(val) ? val.slice(1) : "-" + val;
@@ -5643,6 +5792,7 @@ const VISTE = {
   "#esercitazione-per-cento": ["vista-sim", "Esercitazione 1 - Che cosa vuol dire per cento"],
   "#esercitazione-parte-percentuale": ["vista-sim", "Esercitazione 2 - Trovare la parte e la percentuale"],
   "#simulazione-problemi-scelta": ["vista-sim", "Simulazione di verifica - Problemi di scelta"],
+  "#esercitazione-1-frazioni-acc": ["vista-sim", "Esercitazione 1 - Le frazioni - 1ACC"],
   "#esercitazione-listino-ordine": ["vista-sim", "Esercitazione - Il listino e l'ordine"],
   "#esercitazione-percentuali": ["vista-sim", "Esercitazione - Le percentuali"],
   "#slide-proporzioni": ["vista-slide", "Slide rapporti e proporzioni"],
@@ -5674,6 +5824,7 @@ const TEMI = {
   "#sistemi-acc-slide": "prugna",
   "#frazioni-acc-slide": "zaffiro",
   "#fatture-acc-slide": "terracotta",
+  "#esercitazione-1-frazioni-acc": "laguna",
   "#esercizi-piano-cartesiano": "prugna",
   "#esercitazione-per-cento": "ardesia",
   "#esercitazione-parte-percentuale": "viola",
