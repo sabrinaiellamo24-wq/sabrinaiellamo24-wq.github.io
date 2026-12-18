@@ -24,7 +24,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;700&family=Space+Grotesk:wght@700&family=Bitter:wght@700&family=Fredoka:wght@600;700&family=Outfit:wght@700&family=Baloo+2:wght@700&family=Nunito:wght@700;800&family=Rubik:wght@600;700&family=Sora:wght@700&family=Playfair+Display:wght@700&family=Quicksand:wght@700&family=Chakra+Petch:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;700&family=Space+Grotesk:wght@700&family=Bitter:wght@700&family=Fredoka:wght@600;700&family=Outfit:wght@700&family=Baloo+2:wght@700&family=Nunito:wght@700;800&family=Rubik:wght@600;700&family=Sora:wght@700&family=Playfair+Display:wght@700&family=Quicksand:wght@700&family=Chakra+Petch:wght@700&family=Exo+2:wght@700&family=Archivo:wght@700&display=swap" rel="stylesheet">
 <style>
 :root {
   /* pagina a una sola tema chiaro: si legge bene sulla LIM e su carta proiettata */
@@ -853,6 +853,38 @@ body[data-tema="smeraldo"] .voce { border-radius: 0 0.9em 0 0.9em; }
 body[data-tema="smeraldo"] :is(nav button, footer button, .parti button, .scelte button) { border-radius: 0.15em; }
 body[data-tema="smeraldo"] .scheda h2 .num { font-family: "Chakra Petch", monospace; color: #5f9a1f; }
 body[data-tema="smeraldo"] nav .gruppo { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8em; }
+/* ====== divisione intera e resto 1INFO (2026-12-18): tema «inchiostro» per le slide, «acciaio» per l'esercitazione 1 ====== */
+body[data-tema="inchiostro"] {
+  --blu: #232a3a; --blu-chiaro: #e4e7ee; --casella-attiva: #f3f4f8;
+  --carta: #eceef2; --filo: #cfd4dd; --font-titoli: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --motivo-img: repeating-linear-gradient(0deg, #e0e3ea 0 1px, transparent 1px 12px); --motivo-size: auto;
+}
+body[data-tema="inchiostro"] header { background: var(--blu); border-bottom: 5px solid #be963c; }
+body[data-tema="inchiostro"] header h1, body[data-tema="inchiostro"] header .contatore { color: #fff; }
+body[data-tema="inchiostro"] header .torna { border-color: #fff; }
+body[data-tema="inchiostro"] header :focus-visible { outline-color: #fff; }
+body[data-tema="acciaio"] {
+  --blu: #1e64a0; --blu-chiaro: #dfebf5; --casella-attiva: #f0f6fb;
+  --carta: #eef3f7; --foglio: #ffffff; --filo: #c9d7e3; --font-titoli: "Exo 2", "Segoe UI", system-ui, sans-serif;
+  --motivo-img: radial-gradient(circle at 50% 30%, #d3dfe9 1.6px, transparent 2.1px), radial-gradient(circle at 50% 70%, #d3dfe9 1.6px, transparent 2.1px);
+  --motivo-size: 30px 30px;
+}
+body[data-tema="acciaio"] header { border-top: 5px solid #be963c; border-bottom: 2px solid var(--blu); }
+body[data-tema="acciaio"] .voce { border-radius: 0.15em 0.15em 0.15em 1em; }
+body[data-tema="acciaio"] .scheda h2 .num { color: #8f6b17; }
+body[data-tema="acciaio"] nav button { border-radius: 0.15em 0.15em 0.15em 0.7em; }
+body[data-tema="acciaio"] nav .gruppo { color: #7d5d12; font-weight: 700; }
+/* tabella in cui ogni casella diventa verde o rossa per conto suo */
+.fattura.per-cella th, .fattura.per-cella td { text-align: center; }
+.fattura.per-cella .casella.giusta { border-color: var(--giusto); background: var(--giusto-chiaro); color: var(--giusto); }
+.fattura.per-cella .casella.errata { border-color: var(--sbagliato); background: var(--sbagliato-chiaro); color: var(--sbagliato); }
+table.fattura.per-cella { max-width: 32em; }
+@media (min-width: 900px) {
+  #vista-sim .voce.con-cella { align-items: flex-end; }
+  #vista-sim .voce.con-cella .fattura-box { flex: 1 1 22em; }
+  #vista-sim .voce.con-cella .soluzione { flex: 1 1 15em; align-self: center; border-top: 0; padding-top: 0; }
+  #vista-sim .voce.con-cella .esito { order: 2; }
+}
 
 /* ====== esercitazione 1 frazioni 1ACC (2026-12-18): tema «laguna», frazione in colonna da riempire, strisce ====== */
 body[data-tema="laguna"] {
@@ -1101,6 +1133,17 @@ body[data-tema="laguna"] nav .gruppo { color: #a24220; font-weight: 700; }
       </a>
       <a class="materiale" href="#esercitazione-percentuali">
         <span><span class="tit">Esercitazione: le percentuali</span><br><span class="desc">13 esercizi e problemi, con il controllo delle risposte e le soluzioni</span></span>
+        <span class="vai">Apri →</span>
+      </a>
+    </div>
+    <h3>Divisione intera e resto</h3>
+    <div class="schede">
+      <a class="materiale" href="#slide-divisione-resto">
+        <span><span class="tit">Slide: la divisione intera e il resto</span><br><span class="desc">22 slide, da sfogliare con le frecce</span></span>
+        <span class="vai">Apri →</span>
+      </a>
+      <a class="materiale" href="#esercitazione-quoziente-resto">
+        <span><span class="tit">Esercitazione 1: quoziente e resto</span><br><span class="desc">11 esercizi e problemi, con il controllo delle risposte e le soluzioni</span></span>
         <span class="vai">Apri →</span>
       </a>
     </div>
@@ -1755,6 +1798,7 @@ body[data-tema="laguna"] nav .gruppo { color: #a24220; font-weight: 700; }
 /* ---------------- dati della simulazione (stessi numeri della 060) ---------------- */
 const R = (a, b) => ({ t: "rapporto", a, b });          // risposta a : b
 const N = (v, unita, prima, tol) => ({ t: "num", v, unita, prima, tol });        // risposta numerica
+const NV = (v, prima) => ({ t: "num", v, unita: "", prima, vuota: true });      // casella che va bene anche lasciata vuota
 const C = (opzioni, giusta) => ({ t: "scelta", opzioni, giusta });
 const SINO = g => C(["sì", "no"], g);
 
@@ -2856,6 +2900,91 @@ const ESERCIZI_FRAZ1_ACC = [
     ] }
 ];
 
+/* ---------------- dati dell'esercitazione 1 sulla divisione intera, 1INFO (stessi esercizi del PDF 030, 2026-12-18) ---------------- */
+const GS = g => C(["giusta", "sbagliata"], g);
+const DOMANDE = ["A", "B", "C", "D", "E"];
+const ESERCIZI_RESTO_1 = [
+  { n: 1, titolo: "I numeri mancanti", interi: true, consegna: "Trova il numero che manca in ogni riga. I calcoli sul quaderno, i risultati qui.",
+    voci: [
+      ["", [Object.assign(TB(["", "dividendo", "divisore", "quoziente", "resto"], [
+        ["a)", "437", "12", "36", V(5)],
+        ["b)", V(457), "25", "18", "7"],
+        ["c)", "1000", "64", V(15), "40"],
+        ["d)", "200", V(15), "13", "5"],
+        ["e)", V(4), "9", "0", "4"]]), { perCella: true })],
+       "a) 12 · 36 = 432. 437 − 432 = <b>5</b><br>b) 25 · 18 + 7 = 450 + 7 = <b>457</b><br>c) 1000 : 64 = 15,625: il quoziente è <b>15</b>. Controllo: 64 · 15 + 40 = 1000.<br>d) 200 − 5 = 195. 195 : 13 = <b>15</b><br>e) 9 · 0 + 4 = <b>4</b>", ""]
+    ] },
+  { n: 2, titolo: "Conti da controllare", interi: true, colonne: true, consegna: "Alcune di queste divisioni intere sono sbagliate. Trovale e scrivi quoziente e resto giusti. Se la divisione è giusta, lascia vuote le due caselle.",
+    voci: [
+      ["90 : 12<br>quoziente 6, resto 18", [GS(1), N(7, "", "quoziente"), N(6, "", "resto")], "<b>Sbagliata</b>: il resto 18 è più grande del divisore 12. 12 · 7 = 84, 90 − 84 = 6: quoziente <b>7</b>, resto <b>6</b>"],
+      ["365 : 7<br>quoziente 52, resto 1", [GS(0), NV(52, "quoziente"), NV(1, "resto")], "<b>Giusta</b>: 7 · 52 + 1 = 365"],
+      ["250 : 80<br>quoziente 3, resto 125", [GS(1), N(3, "", "quoziente"), N(10, "", "resto")], "<b>Sbagliata</b>: 250 : 80 = 3,125, ma le cifre dopo la virgola non sono il resto. 80 · 3 = 240, 250 − 240 = 10: quoziente <b>3</b>, resto <b>10</b>"],
+      ["1100 : 300<br>quoziente 4, resto 100", [GS(1), N(3, "", "quoziente"), N(200, "", "resto")], "<b>Sbagliata</b>: 300 · 4 = 1200 è più di 1100. 300 · 3 = 900, 1100 − 900 = 200: quoziente <b>3</b>, resto <b>200</b>"],
+      ["75 : 8<br>quoziente 9, resto 3", [GS(0), NV(9, "quoziente"), NV(3, "resto")], "<b>Giusta</b>: 8 · 9 + 3 = 75"],
+      ["420 : 35<br>quoziente 12, resto 0", [GS(0), NV(12, "quoziente"), NV(0, "resto")], "<b>Giusta</b>: 35 · 12 = 420"]
+    ] },
+  { n: 3, titolo: "Il resto più grande", interi: true, consegna: "Un numero intero viene diviso per 24.",
+    voci: [
+      ["Qual è il resto più grande che si può ottenere?", [N(23)], "Il resto è sempre più piccolo del divisore: al massimo <b>23</b>"],
+      ["Qual è il numero più grande che, diviso per 24, dà quoziente 5?", [N(143)], "Serve il resto più grande: 24 · 5 + 23 = <b>143</b>"],
+      ["Quanti numeri diversi, divisi per 24, danno quoziente 5?", [N(24, "numeri")], "Tutti i numeri da 120 (resto 0) a 143 (resto 23): sono <b>24</b>"]
+    ] },
+  { n: 4, titolo: "Un solo numero", interi: true, consegna: "Un numero è compreso tra 100 e 130. Diviso per 5 dà resto 3. Diviso per 8 dà resto 1.",
+    voci: [
+      ["Qual è?", [N(113)], "Con resto 3 nella divisione per 5: 103, 108, 113, 118, 123, 128.<br>Con resto 1 nella divisione per 8: 105, 113, 121, 129.<br>In tutte e due le file c'è solo <b>113</b>"]
+    ] },
+  { n: 5, titolo: "I video sulle chiavette", problema: true, interi: true, consegna: "Un fotografo deve consegnare 26 video, ognuno da 12 GB, su chiavette USB da 64 GB. Un video non si può dividere fra due chiavette.",
+    voci: [
+      ["Quanti video interi stanno su una chiavetta?", [N(5, "video")], "64 : 12 dà quoziente 5 e resto 4: <b>5 video</b>", "a"],
+      ["Quanti GB rimangono liberi su quella chiavetta?", [N(4, "GB")], "È il resto: 64 − 12 · 5 = <b>4 GB</b>", ""],
+      ["Quante chiavette servono per tutti i 26 video?", [N(6, "chiavette")], "26 : 5 dà quoziente 5 e resto 1. Cinque chiavette piene e una per l'ultimo video: <b>6 chiavette</b>", "b"],
+      ["Un assistente ha fatto 26 · 12 = 312 e poi 312 : 64 = 4,875. Dice che bastano 5 chiavette. Dove sbaglia?", [C(["La moltiplicazione 26 · 12 non fa 312", "Doveva dividere 312 per 12, non per 64", "Ha usato anche lo spazio dove un video intero non ci sta", "Doveva arrotondare 4,875 a 4, non a 5"], 2)], "I conti sono giusti, ma ha usato <b>anche i 4 GB liberi di ogni chiavetta</b>, dove un video intero non ci sta. Su 5 chiavette stanno 5 · 5 = 25 video, non 26.", "c"]
+    ] },
+  { n: 6, titolo: "I cavi di rete", problema: true, consegna: "Servono 47 cavi di rete. In negozio costano 2,50 € l'uno, oppure 18 € per una confezione da 10.",
+    voci: [
+      ["Quanto si spende comprando 4 confezioni e gli altri cavi uno per uno?", [N(89.5, "€")], "4 · 18 = 72 €. Mancano 7 cavi: 7 · 2,50 = 17,50 €. 72 + 17,50 = <b>89,50 €</b>", "a"],
+      ["Quanto si spende comprando solo confezioni?", [N(90, "€")], "47 : 10 dà quoziente 4 e resto 7: servono 5 confezioni. 5 · 18 = <b>90 €</b>", "b"],
+      ["Quanti cavi avanzano?", [N(3, "cavi")], "5 confezioni sono 50 cavi. 50 − 47 = <b>3 cavi</b>", ""],
+      ["Servono 48 cavi invece di 47. Quale delle due soluzioni costa meno adesso?", [C(["4 confezioni e gli altri cavi uno per uno", "solo confezioni"], 1)], "4 confezioni e 8 cavi: 72 + 8 · 2,50 = 72 + 20 = 92 €. 5 confezioni: 90 €. Costa meno comprare <b>solo confezioni</b>.", "c"]
+    ] },
+  { n: 7, titolo: "Gli switch", problema: true, interi: true, consegna: "Uno switch è l'apparecchio a cui si collegano con il cavo i PC di una rete. Un modello ha 24 porte (le prese per i cavi), ma una porta serve per collegare lo switch al resto della rete. Bisogna collegare 70 PC.",
+    voci: [
+      ["Quanti PC si possono collegare a uno switch?", [N(23, "PC")], "24 − 1 = <b>23 PC</b>", "a"],
+      ["Quanti switch servono?", [N(4, "switch")], "70 : 23 dà quoziente 3 e resto 1. Tre switch pieni e uno per l'ultimo PC: <b>4 switch</b>", "b"],
+      ["Dopo aver collegato i 70 PC, quanti altri PC si possono ancora collegare?", [N(22, "PC")], "Posti per i PC: 4 · 23 = 92. 92 − 70 = <b>22 PC</b>", "c"]
+    ] },
+  { n: 8, titolo: "Gli SMS lunghi", problema: true, consegna: "Un SMS lungo viene spezzato in parti da 153 caratteri, e ogni parte si paga come un SMS. Un negozio vuole mandare un testo di 500 caratteri a 40 clienti. Ogni SMS costa 0,09 €.",
+    voci: [
+      ["In quante parti viene spezzato il testo?", [N(4, "parti")], "500 : 153 dà quoziente 3 e resto 41. Tre parti piene e una da 41 caratteri: <b>4 parti</b>", "a"],
+      ["Quanto spende il negozio per mandarlo a tutti i 40 clienti?", [N(14.4, "€")], "4 · 40 = 160 SMS. 160 · 0,09 = <b>14,40 €</b>", "b"],
+      ["Quanti caratteri si possono ancora aggiungere al testo senza spendere di più?", [N(112, "caratteri")], "L'ultima parte ha 41 caratteri su 153: 153 − 41 = <b>112 caratteri</b>", "c"]
+    ] },
+  { n: 9, titolo: "Il magazzino", problema: true, interi: true, consegna: "Un magazzino deve spedire 230 tastiere. Ogni scatola contiene 12 tastiere. Ogni bancale (la pedana di legno su cui si caricano le scatole) contiene 8 scatole.",
+    voci: [
+      ["Quante scatole servono?", [N(20, "scatole")], "230 : 12 dà quoziente 19 e resto 2. 19 scatole piene e una per le ultime tastiere: <b>20 scatole</b>", "a"],
+      ["Quante tastiere ci sono nell'ultima scatola?", [N(2, "tastiere")], "È il resto: 230 − 12 · 19 = 230 − 228 = <b>2 tastiere</b>", ""],
+      ["Quanti bancali servono?", [N(3, "bancali")], "20 : 8 dà quoziente 2 e resto 4. Due bancali pieni e uno per le ultime scatole: <b>3 bancali</b>", "b"],
+      ["Quante scatole ci sono sull'ultimo bancale?", [N(4, "scatole")], "È il resto: 20 − 8 · 2 = <b>4 scatole</b>", ""]
+    ] },
+  { n: 10, titolo: "Lo spazio nel cloud", problema: true, interi: true, consegna: "Un'azienda ha comprato 1000 GB di spazio cloud (spazio su Internet). Li divide in parti uguali fra 36 dipendenti. Ognuno riceve un numero intero di GB.",
+    voci: [
+      ["Quanti GB riceve ogni dipendente?", [N(27, "GB")], "1000 : 36 = 27,77…: il quoziente è <b>27 GB</b>", "a"],
+      ["Quanti GB avanzano?", [N(28, "GB")], "36 · 27 = 972. 1000 − 972 = <b>28 GB</b>", ""],
+      ["Con i GB avanzati, quanti altri dipendenti possono ricevere la stessa quantità di spazio?", [N(1, "")], "28 : 27 dà quoziente 1 e resto 1: <b>un altro dipendente</b>", "b"]
+    ] },
+  { n: 11, titolo: "Le domande le scrivi tu", problema: true, interi: true, affianca: true, consegna: "Una sala riunioni ha 45 posti. Un corso ha 200 iscritti. Scrivi sul quaderno tre domande diverse su questa situazione: la prima deve avere come risposta 4, la seconda 5, la terza 20. Poi trova qui quelle con le stesse risposte." + [
+      "<b>A</b> &nbsp;Quanti gruppi servono per far entrare tutti, un gruppo alla volta?",
+      "<b>B</b> &nbsp;Quanti posti sono vuoti con l'ultimo gruppo?",
+      "<b>C</b> &nbsp;Quante volte si riempie tutta la sala?",
+      "<b>D</b> &nbsp;Se il corso si fa una volta sola, quanti non hanno il posto?",
+      "<b>E</b> &nbsp;Quanti iscritti ci sono nell'ultimo gruppo, se gli altri riempiono la sala?"].map(d => `<span class="opz">${d}</span>`).join(""),
+    voci: [
+      ["Quale domanda ha come risposta 4?", [C(DOMANDE, 2)], "200 : 45 dà quoziente 4 e resto 20. Il quoziente dice quante volte si riempie la sala: <b>C</b>", ""],
+      ["Quale domanda ha come risposta 5?", [C(DOMANDE, 0)], "Quattro gruppi da 45 e uno per gli ultimi iscritti: 4 + 1 = 5, domanda <b>A</b>", ""],
+      ["Quale domanda ha come risposta 20?", [C(DOMANDE, 4)], "Il resto dice quanti iscritti ci sono nell'ultimo gruppo: <b>E</b>.<br>Le altre: B dà 45 − 20 = 25, D dà 200 − 45 = 155.", ""]
+    ] }
+];
+
 /* ---------------- le attività con esercizi: una per indirizzo #nome ---------------- */
 const ATTIVITA = {
   "#simulazione-proporzioni": { titolo: "Simulazione di verifica · Rapporti e proporzioni", chiave: "sim-proporzioni-1info-v1", esercizi: ESERCIZI_SIM, gruppi: ["Esercizi", "Problemi"] },
@@ -2867,7 +2996,8 @@ const ATTIVITA = {
   "#esercitazione-1-frazioni-acc": { titolo: "Esercitazione 1 · Le frazioni", chiave: "es1-frazioni-1acc-v1", esercizi: ESERCIZI_FRAZ1_ACC, gruppi: ["Leggere e scrivere", "Semplificare", "Confrontare"], torna: ["#1acc", "1ACC"] },
   "#esercitazione-listino-ordine": { titolo: "Esercitazione · Il listino e l'ordine", chiave: "es-listino-ordine-est-v1", esercizi: ESERCIZI_LISTINO_EST, gruppi: ["Problemi"], torna: ["#1est", "1EST"] },
   "#simulazione-problemi-scelta": { titolo: "Simulazione di verifica · Problemi di scelta", chiave: "sim-problemi-scelta-3acc-v1", esercizi: ESERCIZI_SCELTA_ACC, gruppi: ["Problema 1", "Problema 2", "Problema 3"], torna: ["#3acc", "3ACC"] },
-  "#esercitazione-percentuali": { titolo: "Esercitazione · Le percentuali", chiave: "es-percentuali-1info-v1", esercizi: ESERCIZI_PERC_1INFO, gruppi: ["Calcoli", "Problemi"] }
+  "#esercitazione-percentuali": { titolo: "Esercitazione · Le percentuali", chiave: "es-percentuali-1info-v1", esercizi: ESERCIZI_PERC_1INFO, gruppi: ["Calcoli", "Problemi"] },
+  "#esercitazione-quoziente-resto": { titolo: "Esercitazione 1 · Quoziente e resto", chiave: "es-quoziente-resto-1info-v1", esercizi: ESERCIZI_RESTO_1, gruppi: ["Calcoli", "Problemi"] }
 };
 const selPiano = {}, PIANI = {};
 const MEMORIA = {};
@@ -2907,6 +3037,7 @@ const fmt = v => String(Math.round(v * 1000) / 1000).replace(".", ",");
 
 function giusto(e, v, c, campo) {
   const r = stato.risposte;
+  if (campo.vuota && !String(r[id(e, v, c)] || "").trim()) return true;
   if (campo.t === "num") { const g = r[id(e, v, c)], x = campo.zero && (g == null || String(g).trim() === "") ? 0 : leggi(g); return campo.tol ? Math.abs(x - campo.v) <= campo.tol : uguale(x, campo.v); }
   if (campo.t === "rapporto") return uguale(leggi(r[id(e, v, c, "a")]), campo.a) && uguale(leggi(r[id(e, v, c, "b")]), campo.b);
   if (campo.t === "fraz") {
@@ -3025,9 +3156,10 @@ function campoHTML(e, v, c, campo) {
     return campo.pts.map((_, i) => `<span class="campo">${coppia(id(e, v, c, i + "x"), id(e, v, c, i + "y"), `punto ${i + 1}, `)}</span>`).join("");
   }
   if (campo.t === "tabella") {
-    return `<div class="fattura-box"><table class="fattura"><thead><tr>${campo.colonne.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>` +
+    const seg = (cel, i, j) => !campo.perCella || !ctrlV(e, v) ? "" : uguale(leggi(r[id(e, v, c, "r" + i + "c" + j)]), cel.v) ? " giusta" : " errata";
+    return `<div class="fattura-box"><table class="fattura${campo.perCella ? " per-cella" : ""}"><thead><tr>${campo.colonne.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>` +
       campo.righe.map((riga, i) => `<tr>${riga.map((cel, j) => `<td>${typeof cel === "object"
-        ? cel.m ? sceltaMulti(id(e, v, c, "r" + i + "c" + j), cel, `${campo.colonne[j]}, ${riga[0]}`) : casella(id(e, v, c, "r" + i + "c" + j), !/importo|prezzo|costo/.test(campo.colonne[j]), `${campo.colonne[j]}, ${riga[0]}`)
+        ? cel.m ? sceltaMulti(id(e, v, c, "r" + i + "c" + j), cel, `${campo.colonne[j]}, ${riga[0]}`) : casella(id(e, v, c, "r" + i + "c" + j), !/importo|prezzo|costo/.test(campo.colonne[j]), `${campo.colonne[j]}, ${riga[0]}`).replace('class="casella', 'class="casella' + seg(cel, i, j))
         : cel}</td>`).join("")}</tr>`).join("") + `</tbody></table></div>`;
   }
   if (campo.t === "pareggio") {
@@ -3106,7 +3238,7 @@ function htmlScheda(e, s, n, parti, p, neutro) {
     const controllato = ctrlV(e, v);
     const cls = controllato ? (voceGiusta(e, v) ? " ok" : " ko") : "";
     const lettera = l !== undefined ? (l ? `<span class="lettera">${l})</span>` : "") : (es.voci.length > 1 && !es.problema ? `<span class="lettera">${String.fromCharCode(97 + v)})</span>` : "");
-    h += `<div class="voce${cls}${campi.some(c => c.t === "piano" || c.t === "rette") ? " con-piano" : ""}${campi.some(c => c.t === "tabella" || c.t === "multi") ? " con-tabella" : ""}">` + (lettera || testo ? `<span class="testo">${lettera}${testo}</span>` : "");
+    h += `<div class="voce${cls}${campi.some(c => c.t === "piano" || c.t === "rette") ? " con-piano" : ""}${campi.some(c => c.t === "tabella" || c.t === "multi") ? " con-tabella" : ""}${campi.some(c => c.perCella) ? " con-cella" : ""}">` + (lettera || testo ? `<span class="testo">${lettera}${testo}</span>` : "");
     h += campi.map((campo, c) => campoHTML(e, v, c, campo)).join("");
     if (es.inriga) h += `<span class="esito"${controllato ? ` role="img" aria-label="${voceGiusta(e, v) ? "giusto" : "da rivedere"}"` : ` style="visibility:hidden" aria-hidden="true"`}>${controllato && voceGiusta(e, v) ? "✓" : "✗"}</span>`;   /* voci corte: basta il segno */
     else h += controllato ? `<span class="esito">${voceGiusta(e, v) ? "✓ giusto" : "✗ da rivedere"}</span>` : `<span class="esito" style="visibility:hidden" aria-hidden="true">✗ da rivedere</span>`;
@@ -3390,6 +3522,7 @@ const MAZZI = {
   "#slide-proporzioni": { titolo: "Slide · Rapporti e proporzioni", cartella: "slide/proporzioni", n: 51 },
   "#slide-percentuali": { titolo: "Slide · Le percentuali", cartella: "slide/percentuali", n: 18 },
   "#slide-regole-proporzioni": { titolo: "Slide · Tutte le regole delle proporzioni", cartella: "slide/regole-proporzioni", n: 1 },
+  "#slide-divisione-resto": { titolo: "Slide · La divisione intera e il resto", cartella: "slide/divisione-resto", n: 22 },
   "#sistemi-slide": { titolo: "Slide · I sistemi lineari", cartella: "slide/sistemi-est", n: 86, torna: ["#3est", "3EST"] },
   "#sistemi-acc-slide": { titolo: "Slide · I sistemi lineari", cartella: "slide/sistemi-acc", n: 29, torna: ["#3acc", "3ACC"] },
   "#frazioni-acc-slide": { titolo: "Slide · Le frazioni", cartella: "slide/frazioni-acc", n: 34, torna: ["#1acc", "1ACC"] },
@@ -5795,6 +5928,8 @@ const VISTE = {
   "#esercitazione-1-frazioni-acc": ["vista-sim", "Esercitazione 1 - Le frazioni - 1ACC"],
   "#esercitazione-listino-ordine": ["vista-sim", "Esercitazione - Il listino e l'ordine"],
   "#esercitazione-percentuali": ["vista-sim", "Esercitazione - Le percentuali"],
+  "#esercitazione-quoziente-resto": ["vista-sim", "Esercitazione 1 - Quoziente e resto"],
+  "#slide-divisione-resto": ["vista-slide", "Slide la divisione intera e il resto"],
   "#slide-proporzioni": ["vista-slide", "Slide rapporti e proporzioni"],
   "#slide-percentuali": ["vista-slide", "Slide le percentuali"],
   "#slide-regole-proporzioni": ["vista-slide", "Slide tutte le regole delle proporzioni"],
@@ -5832,6 +5967,8 @@ const TEMI = {
   "#simulazione-problemi-scelta": "zaffiro",
   "#esercitazione-listino-ordine": "bordeaux",
   "#esercitazione-percentuali": "smeraldo",
+  "#slide-divisione-resto": "inchiostro",
+  "#esercitazione-quoziente-resto": "acciaio",
   "#piano-cartesiano": "petrolio",
   "#retta-numeri": "terracotta",
   "#tabella-proporzioni": "oliva",
