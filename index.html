@@ -1246,6 +1246,13 @@ body[data-tema="laguna"] nav .gruppo { color: #a24220; font-weight: 700; }
         <span class="vai">Apri →</span>
       </a>
     </div>
+    <h3>Il piano cartesiano</h3>
+    <div class="schede">
+      <a class="materiale" href="#piano-cartesiano-est-slide">
+        <span><span class="tit">Slide: il piano cartesiano</span><br><span class="desc">33 slide, da sfogliare con le frecce: coordinate e quadranti, distanze, perimetro e area, punto medio e distanza in obliquo</span></span>
+        <span class="vai">Apri →</span>
+      </a>
+    </div>
   </div>
 </div>
 <div class="vista" id="vista-3est" hidden>
@@ -3526,7 +3533,8 @@ const MAZZI = {
   "#sistemi-slide": { titolo: "Slide · I sistemi lineari", cartella: "slide/sistemi-est", n: 86, torna: ["#3est", "3EST"] },
   "#sistemi-acc-slide": { titolo: "Slide · I sistemi lineari", cartella: "slide/sistemi-acc", n: 29, torna: ["#3acc", "3ACC"] },
   "#frazioni-acc-slide": { titolo: "Slide · Le frazioni", cartella: "slide/frazioni-acc", n: 34, torna: ["#1acc", "1ACC"] },
-  "#fatture-acc-slide": { titolo: "Slide · Percentuali e fatture", cartella: "slide/fatture-acc", n: 52, torna: ["#2acc", "2ACC"] }
+  "#fatture-acc-slide": { titolo: "Slide · Percentuali e fatture", cartella: "slide/fatture-acc", n: 52, torna: ["#2acc", "2ACC"] },
+  "#piano-cartesiano-est-slide": { titolo: "Slide · Il piano cartesiano", cartella: "slide/piano-cartesiano-est", n: 33, torna: ["#2est", "2EST"] }
 };
 let mazzo = null, pagina = 1;
 const imgSlide = document.getElementById("slide-img");
@@ -5937,6 +5945,7 @@ const VISTE = {
   "#sistemi-acc-slide": ["vista-slide", "Slide i sistemi lineari - 3ACC"],
   "#frazioni-acc-slide": ["vista-slide", "Slide le frazioni - 1ACC"],
   "#fatture-acc-slide": ["vista-slide", "Slide percentuali e fatture - 2ACC"],
+  "#piano-cartesiano-est-slide": ["vista-slide", "Slide il piano cartesiano - 2EST"],
   "#piano-cartesiano": ["vista-piano", "Piano cartesiano personalizzabile"],
   "#foglio": ["vista-foglio", "Foglio per i calcoli"],
   "#retta-numeri": ["vista-retta", "Retta dei numeri"],
@@ -5959,6 +5968,7 @@ const TEMI = {
   "#sistemi-acc-slide": "prugna",
   "#frazioni-acc-slide": "zaffiro",
   "#fatture-acc-slide": "terracotta",
+  "#piano-cartesiano-est-slide": "laguna",
   "#esercitazione-1-frazioni-acc": "laguna",
   "#esercizi-piano-cartesiano": "prugna",
   "#esercitazione-per-cento": "ardesia",
